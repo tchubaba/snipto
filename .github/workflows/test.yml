@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PHP_VERSION: '8.5'
+  PHP_VERSION: '8.6'
 
 jobs:
   phpunit:
