@@ -32,7 +32,7 @@ services:
 
   nginx:
     restart: unless-stopped
-    image: crowdsecurity/openresty:latest@sha256:7df24ec584e69b9656e38a8b7005ccdf75cf060c256bb9689adbec360679f67b
+    image: crowdsecurity/openresty:v1.2.5@sha256:1fc232e194574583839d0aebcc29cacd0186f66af0a3c1ac057ae8afcbb04b13
     container_name: snipto-nginx-1
     ports:
       # Bind strictly to 443 for production HTTPS
@@ -62,7 +62,7 @@ services:
 
   mariadb:
     restart: unless-stopped
-    image: 'mariadb:11@sha256:2439dcd7d14010ecd1ff7a4e1c5abe8e208c34fe35290744deeeaac3569043c3'
+    image: 'mariadb:12.3.4@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba'
     # File-mode payloads arrive as single LONGBLOB rows up to 50 MiB; the
     # 16 MiB default max_allowed_packet cannot carry them.
     command: --max-allowed-packet=134217728
@@ -91,7 +91,7 @@ services:
   # CrowdSec agent — parses nginx logs, detects attacks, creates ban decisions
   crowdsec:
     restart: unless-stopped
-    image: crowdsecurity/crowdsec:latest@sha256:2f527c9bb8b367120eb08b82890aa912ce96bfa1ada93dda0721700e4b4e0dde
+    image: crowdsecurity/crowdsec:v1.8.2@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4
     container_name: snipto-crowdsec-1
     environment:
       COLLECTIONS: "crowdsecurity/nginx crowdsecurity/http-cve crowdsecurity/base-http-scenarios crowdsecurity/whitelist-good-actors"
