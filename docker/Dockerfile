@@ -31,10 +31,18 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl
 
-# Install Xdebug if in local environment
+# Install Xdebug if in local environment. The official PHP 8.6 images removed the
+# pecl binary, and docker-php-ext-install only builds bundled extensions, so we
+# build from a release tarball directly. PHP 8.6 needs the 3.6 line (3.5.x rejects
+# >=8.6 in configure) and PECL lists no 8.6-capable stable yet, so the 3.6.0alpha1
+# tag is pinned here and should move back to PECL stable once 3.6 ships.
 RUN if [ "$APP_ENV" = "local" ]; then \
-    pecl install xdebug && \
-    docker-php-ext-enable xdebug; \
+    XDEBUG_VER=3.6.0alpha1 && \
+    curl -fsSL -o /tmp/xdebug.tgz "https://github.com/xdebug/xdebug/archive/refs/tags/${XDEBUG_VER}.tar.gz" && \
+    mkdir -p /tmp/xdebug && tar xzf /tmp/xdebug.tgz -C /tmp/xdebug --strip-components=1 && \
+    cd /tmp/xdebug && phpize && ./configure --enable-xdebug && make -j"$(nproc)" && make install && \
+    docker-php-ext-enable xdebug && \
+    rm -rf /tmp/xdebug /tmp/xdebug.tgz; \
 fi
 
 # Ensure PHP parses environment variables (fixes missing env vars in php artisan serve)
