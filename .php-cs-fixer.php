@@ -17,6 +17,13 @@ $finder = (new Finder())
     ->notPath('_ide_helper.php');
 
 return (new Config())
+    // Upstream PHP CS Fixer caps its runtime guard at PHP 8.5: the "Support
+    // PHP 8.6" work is open upstream but unreleased as of v3.95.33
+    // (2026-12-03), and the dev image runs PHP 8.6. The flag only silences
+    // that guard; the codebase uses no 8.6-only syntax, so the tokenizer and
+    // rules stay within supported grammar. REMOVE this line once an upstream
+    // release ships 8.6 support.
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         '@PSR12'                  => true,
         'array_syntax'            => ['syntax' => 'short'],
