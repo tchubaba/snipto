@@ -60,7 +60,8 @@ updates:
     # 13.3, the 13.x LTS, is deliberately NOT ignored and will get a PR when
     # it ships. Gem requirement syntax per Dependabot's docker ecosystems.
     ignore:
-      - versions: [">= 13, < 13.3"]
+      - dependency-name: "mariadb"
+        versions: [">= 13, < 13.3"]
 
   # Monitor npm (frontend) dependencies
   - package-ecosystem: "npm"
