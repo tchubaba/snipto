@@ -4,8 +4,8 @@
 
 | Version  | Supported          |
 |----------| ------------------ |
-| 1.18.3   | Yes |
-| < 1.18.3 | No  |
+| 1.18.4   | Yes |
+| < 1.18.4 | No  |
 
 ## Reporting a Vulnerability
 
