@@ -53,6 +53,14 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 3
+    # MariaDB release-line policy: under the post-12.3 MariaDB release policy
+    # the .3 minor of each major is the LTS line, and compose must stay on the
+    # LTS line the CI mariadb:lts service containers run. The interim 13.0 to
+    # 13.2 releases are not LTS and must never drift the stack off 12.3 LTS;
+    # 13.3, the 13.x LTS, is deliberately NOT ignored and will get a PR when
+    # it ships. Gem requirement syntax per Dependabot's docker ecosystems.
+    ignore:
+      - versions: [">= 13, < 13.3"]
 
   # Monitor npm (frontend) dependencies
   - package-ecosystem: "npm"
