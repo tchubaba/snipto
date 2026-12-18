@@ -20,7 +20,7 @@ Snipto lets you share text snippets and files (up to 50 MiB) via single-use URLs
 - **Password**: recipient enters a shared password. Argon2id (64 MB, t=3) → HKDF-SHA256 → separate AES-GCM and HMAC keys.
 - **Snipto ID**: publish a 64-character ID derived from your passphrase via X25519 + Argon2id. Senders encrypt to your public key; only your passphrase can decrypt. Private keys are never stored or transmitted; re-derived in the browser on demand.
 
-Built on Laravel 13, PHP 8.5, Alpine.js (CSP build), Tailwind CSS 4.
+Built on Laravel 13, PHP 8.6, Alpine.js (CSP build), Tailwind CSS 4.
 
 ---
 

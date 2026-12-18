@@ -32,7 +32,7 @@ updates:
       default-days: 3
 
   # Monitor the base images named in FROM lines of docker/Dockerfile and
-  # docker/Dockerfile-fpm (php:8.5-cli, php:8.5-fpm), digest pins included.
+  # docker/Dockerfile-fpm (php:8.6-cli, php:8.6-fpm), digest pins included.
   # Only FROM lines are parsed: the COPY --from=composer:... line inside those
   # files is out of reach for this ecosystem and stays a manual bump.
   - package-ecosystem: "docker"

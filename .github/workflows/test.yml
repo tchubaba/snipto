@@ -1,5 +1,5 @@
 # CI test pipeline: PHPUnit (SQLite in-memory via phpunit.xml) + Playwright E2E
-# (four-mode walkthrough incl. Snipto ID generation) against a native PHP 8.5
+# (four-mode walkthrough incl. Snipto ID generation) against a native PHP 8.6
 # app with a MariaDB service container for prod parity (lockForUpdate in the
 # reveal path is a no-op on SQLite).
 #
